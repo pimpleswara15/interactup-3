@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light Mode — Clean off-white, soft lavender, subtle lime, crisp dark slate */
+:root,
+html.light {
+  color-scheme: light;
+  --bg-void: #f5f5f0;
+  --bg-navy: #ffffff;
+  --bg-elevated: #ece8fb;
+  --bg-subtle: #ededf5;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --surface-glass-lime: rgba(255, 255, 255, 0.92);
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-accent: rgba(101, 163, 13, 0.45);
+  --accent-lime: #c8ff45;
+  --accent-lime-ink: #3f6212;
+  --accent-violet: #8657ff;
+  --accent-purple: #8657ff;
+  --accent-cyan: #0284c7;
+  --text-primary: #080b18;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --grid-line: rgba(8, 11, 24, 0.045);
+  --card-shadow: 0 10px 30px -12px rgba(8, 11, 24, 0.08);
+}
+
+/* Dark Mode — Midnight Navy #080B18, Electric Lime #C8FF45, Vivid Violet #8657FF, Soft White #F5F5F0, Muted Lavender #A7A5C5 */
+html.dark {
+  color-scheme: dark;
+  --bg-void: #080b18;
+  --bg-navy: #0e1328;
+  --bg-elevated: #141a36;
+  --bg-subtle: #0b0f21;
+  --surface-glass: rgba(14, 19, 40, 0.8);
+  --surface-glass-lime: rgba(14, 19, 40, 0.88);
+  --border-subtle: rgba(167, 165, 197, 0.16);
+  --border-accent: rgba(200, 255, 69, 0.4);
+  --accent-lime: #c8ff45;
+  --accent-lime-ink: #c8ff45;
+  --accent-violet: #8657ff;
+  --accent-purple: #8657ff;
+  --accent-cyan: #38bdf8;
+  --text-primary: #f5f5f0;
+  --text-secondary: #d4d3e6;
+  --text-muted: #a7a5c5;
+  --grid-line: rgba(167, 165, 197, 0.05);
+  --card-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-grotesk {
+    font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+}
+
+/* Theme-aware semantic surfaces */
+.surface-page {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+}
+
+.surface-section-alt {
+  background-color: var(--bg-subtle);
+}
+
+.surface-card {
+  background-color: var(--bg-navy);
+  border-color: var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+.surface-input {
+  background-color: var(--bg-void);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.text-ink {
+  color: var(--text-primary);
+}
+
+.text-ink-secondary {
+  color: var(--text-secondary);
+}
+
+.text-ink-muted {
+  color: var(--text-muted);
+}
+
+.text-lime-accent {
+  color: var(--accent-lime-ink);
+}
+
+.border-theme {
+  border-color: var(--border-subtle);
+}
+
+/* Editorial architectural grid backdrop */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Selective glass panel */
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-panel-lime {
+  background: var(--surface-glass-lime);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-accent);
+  box-shadow: var(--card-shadow);
+}
+
+/* Subtle noise texture overlay */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* Hide horizontal scrollbar on mobile swipe decks while keeping touch swipe */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Radar sweep keyframe */
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-spin 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-sweep {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c8ff00;
+}

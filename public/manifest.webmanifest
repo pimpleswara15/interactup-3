@@ -1,0 +1,18 @@
+{
+  "name": "InteractUp 3.0 — The Youthverse",
+  "short_name": "InteractUp",
+  "description": "Beyond the Campus. Into Your Future. National youth ecosystem with UP! Matchmaker, Impact Passport, and Challenge Arena.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050814",
+  "theme_color": "#050814",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
