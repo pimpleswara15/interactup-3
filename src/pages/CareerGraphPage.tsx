@@ -125,7 +125,7 @@ export const CareerGraphPage: React.FC = () => {
           <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#8657FF]/35 bg-[#8657FF]/10 px-3 py-1 font-mono-tech text-[11px] uppercase tracking-wider text-violet-700 dark:text-purple-200">
               <GitBranch className="h-3.5 w-3.5" />
-              INTERACTUP 3.0 // THE CAREER GRAPH
+              INTERACTUP // THE CAREER GRAPH
             </span>
 
             <h1 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-5xl">
@@ -235,7 +235,7 @@ export const CareerGraphPage: React.FC = () => {
             />
 
             {/* Career Path Selector */}
-            <div className="no-scrollbar mt-3 flex w-full gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible">
+            <div className="mt-3 flex w-full flex-wrap gap-2">
               {CAREER_PATHS.map((p) => {
                 const active = p.id === selectedPath.id;
 

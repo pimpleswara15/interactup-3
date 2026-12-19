@@ -47,7 +47,7 @@ export const HumanWallSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap" role="tablist" aria-label="Filter Human Wall">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter Human Wall">
             {WALL_CATEGORIES.map((cat) => {
               const active = activeFilter === cat;
               return (
@@ -186,7 +186,7 @@ export const HumanWallSection: React.FC = () => {
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 16 }}
-              className="glass-panel-lime relative z-10 w-full max-w-lg rounded-3xl p-6 sm:p-8"
+              className="glass-panel-lime relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 sm:pb-8"
             >
               <button
                 onClick={() => {

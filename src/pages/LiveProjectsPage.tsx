@@ -157,7 +157,7 @@ export const LiveProjectsPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="glass-panel-lime relative z-10 w-full max-w-lg rounded-3xl p-6 sm:p-8"
+              className="glass-panel-lime relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 sm:pb-8"
             >
               <button
                 onClick={() => {

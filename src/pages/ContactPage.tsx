@@ -1,341 +1,265 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AlertCircle, Check, Copy, ExternalLink, Send, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Instagram, Linkedin } from 'lucide-react';
+import { EnquiryForm, EnquiryPathway } from '../components/editorial/EnquiryForm';
+import { Reveal } from '../components/editorial/Reveal';
+import { SectionHeading } from '../components/editorial/SectionHeading';
 import { OFFICIAL_LINKS } from '../data/ecosystemData';
+import { SOCIAL_CHANNELS } from '../data/impactData';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useSound } from '../services/soundStore';
 
-type EnquiryTopic = 'student' | 'college' | 'company' | 'community' | 'entrepreneur';
+const PATHWAYS: Array<{
+  id: EnquiryPathway;
+  label: string;
+  headline: string;
+  detail: string;
+  submitLabel: string;
+}> = [
+  {
+    id: 'student',
+    label: 'Students',
+    headline: 'Start practising.',
+    detail:
+      'Tell us what you want to work on — speaking, debate, live projects or a specific initiative — and we will point you to the right room.',
+    submitLabel: 'Prepare student enquiry',
+  },
+  {
+    id: 'college',
+    label: 'Colleges',
+    headline: 'Open a campus chapter.',
+    detail:
+      'Share your institution, city and priorities. We will propose a chapter structure around your academic calendar.',
+    submitLabel: 'Prepare campus enquiry',
+  },
+  {
+    id: 'partner',
+    label: 'Corporate partners',
+    headline: 'Build something with us.',
+    detail:
+      'Sponsorships, campaigns, talks, mentorship, workshops, challenges or community initiatives — start with what you want to achieve.',
+    submitLabel: 'Prepare partnership enquiry',
+  },
+  {
+    id: 'general',
+    label: 'General',
+    headline: 'Everything else.',
+    detail:
+      'Media, alumni, volunteering, collaborations or a question that does not fit the other three doors.',
+    submitLabel: 'Prepare enquiry',
+  },
+];
 
-interface FormErrors {
-  name?: string;
-  email?: string;
-  organization?: string;
-  message?: string;
-}
+const TOPIC_MAP: Record<string, EnquiryPathway> = {
+  student: 'student',
+  college: 'college',
+  company: 'partner',
+  partner: 'partner',
+  community: 'general',
+  entrepreneur: 'general',
+  general: 'general',
+};
 
 export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const { playCue } = useSound();
-  const initialTopic = (searchParams.get('topic') as EnquiryTopic) || 'student';
-
-  const [topic, setTopic] = useState<EnquiryTopic>(
-    ['student', 'college', 'company', 'community', 'entrepreneur'].includes(initialTopic)
-      ? initialTopic
-      : 'student'
+  useDocumentMeta(
+    'Contact InteractUp — Students, Colleges & Partners',
+    'Contact InteractUp: separate enquiry pathways for students, colleges, corporate partners and general questions, plus verified official channels.'
   );
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [organization, setOrganization] = useState('');
-  const [message, setMessage] = useState('');
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [preparedBrief, setPreparedBrief] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+
+  const initialTopic = searchParams.get('topic');
+  const [pathway, setPathway] = useState<EnquiryPathway>(
+    initialTopic ? (TOPIC_MAP[initialTopic] ?? 'student') : 'student'
+  );
 
   useEffect(() => {
-    const paramTopic = searchParams.get('topic') as EnquiryTopic | null;
-    if (
-      paramTopic &&
-      ['student', 'college', 'company', 'community', 'entrepreneur'].includes(paramTopic)
-    ) {
-      setTopic(paramTopic);
-    }
+    const topic = searchParams.get('topic');
+    if (topic && TOPIC_MAP[topic]) setPathway(TOPIC_MAP[topic]);
   }, [searchParams]);
 
-  const validate = (): FormErrors => {
-    const next: FormErrors = {};
-    if (name.trim().length < 2) next.name = 'Please enter your full name (at least 2 characters).';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = 'Please enter a valid email address.';
-    }
-    if (organization.trim().length < 2) {
-      next.organization = 'Please enter your college, company, or community name.';
-    }
-    if (message.trim().length < 15) {
-      next.message = 'Please share a brief description (at least 15 characters).';
-    }
-    return next;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const nextErrors = validate();
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
-      playCue('error');
-      setPreparedBrief(null);
-      return;
-    }
-
-    playCue('save');
-    const brief = [
-      `INTERACTUP ENQUIRY BRIEF`,
-      `Category: ${topic.toUpperCase()}`,
-      `Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
-      `Institution / Organization: ${organization.trim()}`,
-      `Message:\n${message.trim()}`,
-    ].join('\n');
-
-    setPreparedBrief(brief);
-    setCopied(false);
-  };
-
-  const handleCopy = async () => {
-    if (!preparedBrief) return;
-    try {
-      await navigator.clipboard.writeText(preparedBrief);
-      playCue('save');
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      playCue('error');
-      setCopied(false);
-    }
-  };
+  const active = PATHWAYS.find((item) => item.id === pathway) ?? PATHWAYS[0];
 
   return (
-    <main className="min-h-screen pt-24 pb-28 md:pt-28 md:pb-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-lime-accent">
-          Contact &amp; Join InteractUp
-        </span>
-        <h1 className="mt-3 max-w-4xl font-display text-4xl font-extrabold text-ink sm:text-6xl">
-          CONNECT WITH THE MOVEMENT.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
-          Join InteractUp’s pro bono youth community via verified official portals or prepare a
-          validated enquiry brief for institutional, corporate, or collaboration requests.
-        </p>
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <div className="glass-panel-lime rounded-3xl p-6">
-              <div className="flex items-center gap-2 text-lime-accent">
-                <Sparkles className="h-5 w-5" />
-                <span className="font-mono-tech text-xs uppercase tracking-wider">
-                  Verified Official Destinations
-                </span>
-              </div>
-              <h2 className="mt-3 font-display text-2xl font-bold text-ink">
-                Official InteractUp Channels
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                Program registrations, community onboarding links, and active challenge updates are
-                published directly on InteractUp’s official portals.
-              </p>
-
-              <div className="mt-5 space-y-3">
-                <a
-                  href={OFFICIAL_LINKS.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-2xl border border-[#84CC16]/45 bg-[#C8FF00]/15 p-4 transition hover:bg-[#C8FF00]/25"
-                >
-                  <div>
-                    <p className="font-grotesk text-sm font-bold text-lime-accent">
-                      Official Website — interactup.in
-                    </p>
-                    <p className="text-xs text-ink-secondary">
-                      Main hub, University Immersion &amp; official contact routes
-                    </p>
-                  </div>
-                  <ExternalLink className="h-4 w-4 text-lime-accent" />
-                </a>
-
-                <a
-                  href={OFFICIAL_LINKS.unstop}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-2xl border border-theme surface-card p-4 transition hover:border-[#7C3AED]"
-                >
-                  <div>
-                    <p className="font-grotesk text-sm font-semibold text-ink">
-                      Unstop Challenge &amp; Internship Portal
-                    </p>
-                    <p className="text-xs text-ink-muted">
-                      InteractUp Nexus, Signal &amp; Core Committee drives
-                    </p>
-                  </div>
-                  <ExternalLink className="h-4 w-4 text-ink-muted" />
-                </a>
-              </div>
+    <main className="pt-[68px]">
+      {/* Masthead */}
+      <header className="border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
+              <Reveal immediate>
+                <p className="eu-eyebrow">Contact</p>
+                <h1 className="eu-display mt-5 text-[2.2rem] leading-[1.02] sm:text-[3.1rem] lg:text-[3.7rem]">
+                  Four doors in.
+                  <br />
+                  <span style={{ color: 'var(--brand-terracotta)' }}>One team.</span>
+                </h1>
+                <p className="eu-lead mt-6 max-w-xl">
+                  Choose the pathway that fits, and your enquiry reaches the right part of
+                  InteractUp — student programmes, campus operations or partnerships.
+                </p>
+              </Reveal>
             </div>
-
-            <div className="surface-card rounded-3xl border p-6">
-              <p className="font-mono-tech text-[11px] uppercase tracking-wider text-ink-muted">
-                Honest Form Handling Notice
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                This frontend validates your inputs and builds a formatted enquiry brief locally so
-                you can copy and submit it directly through InteractUp’s official portal without
-                pretending a remote server received it.
-              </p>
+            <div className="lg:col-span-5 lg:pt-10">
+              <Reveal immediate delay={0.08}>
+                <div className="border-t pt-6" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <p className="eu-eyebrow-muted">Official channels</p>
+                  <ul className="mt-4 space-y-3">
+                    {SOCIAL_CHANNELS.map((channel) => (
+                      <li key={channel.label}>
+                        <a
+                          href={channel.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-baseline justify-between gap-3 border-b pb-2.5"
+                          style={{ borderColor: 'var(--border-subtle)' }}
+                        >
+                          <span>
+                            <span className="block text-sm font-semibold text-ink transition-colors group-hover:text-[var(--brand-terracotta)]">
+                              {channel.label}
+                            </span>
+                            <span className="mt-0.5 block text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+                              {channel.handle}
+                            </span>
+                          </span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ink-muted" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
             </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="surface-card rounded-3xl border p-6 sm:p-8"
-            >
-              <h2 className="font-display text-2xl font-bold text-ink">
-                Prepare an Enquiry Brief
-              </h2>
-
-              <div className="mt-5">
-                <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-ink-muted">
-                  I am reaching out as
-                </label>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {(
-                    [
-                      ['student', 'Student'],
-                      ['college', 'College / University'],
-                      ['company', 'Company / Brand'],
-                      ['community', 'Community / Volunteer'],
-                      ['entrepreneur', 'Entrepreneur / Founder'],
-                    ] as const
-                  ).map(([val, label]) => (
-                    <button
-                      key={val}
-                      type="button"
-                      onClick={() => {
-                        playCue('click');
-                        setTopic(val);
-                      }}
-                      className={`rounded-full border px-3.5 py-1.5 font-grotesk text-xs font-semibold transition ${
-                        topic === val
-                          ? 'border-[#84CC16] bg-[#C8FF00] text-[#050814]'
-                          : 'border-theme surface-input text-ink-secondary hover:text-ink'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="contact-name" className="block text-xs font-medium text-ink-secondary">
-                    Full Name *
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    className="mt-1.5 w-full rounded-xl border border-theme surface-input px-3.5 py-2.5 text-sm placeholder-slate-400 focus:border-[#7C3AED] focus:outline-none"
-                  />
-                  {errors.name && (
-                    <p className="mt-1 inline-flex items-center gap-1 text-xs text-rose-500">
-                      <AlertCircle className="h-3 w-3" /> {errors.name}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="contact-email" className="block text-xs font-medium text-ink-secondary">
-                    Email Address *
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="mt-1.5 w-full rounded-xl border border-theme surface-input px-3.5 py-2.5 text-sm placeholder-slate-400 focus:border-[#7C3AED] focus:outline-none"
-                  />
-                  {errors.email && (
-                    <p className="mt-1 inline-flex items-center gap-1 text-xs text-rose-500">
-                      <AlertCircle className="h-3 w-3" /> {errors.email}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="mt-4">
-                <label htmlFor="contact-org" className="block text-xs font-medium text-ink-secondary">
-                  College / Organization / Community *
-                </label>
-                <input
-                  id="contact-org"
-                  type="text"
-                  value={organization}
-                  onChange={(e) => setOrganization(e.target.value)}
-                  placeholder="Where are you writing from?"
-                  className="mt-1.5 w-full rounded-xl border border-theme surface-input px-3.5 py-2.5 text-sm placeholder-slate-400 focus:border-[#7C3AED] focus:outline-none"
-                />
-                {errors.organization && (
-                  <p className="mt-1 inline-flex items-center gap-1 text-xs text-rose-500">
-                    <AlertCircle className="h-3 w-3" /> {errors.organization}
-                  </p>
-                )}
-              </div>
-
-              <div className="mt-4">
-                <label htmlFor="contact-msg" className="block text-xs font-medium text-ink-secondary">
-                  How would you like to collaborate or participate? *
-                </label>
-                <textarea
-                  id="contact-msg"
-                  rows={4}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share goals, proposed dates, cohort size, or questions..."
-                  className="mt-1.5 w-full rounded-xl border border-theme surface-input px-3.5 py-2.5 text-sm placeholder-slate-400 focus:border-[#7C3AED] focus:outline-none"
-                />
-                {errors.message && (
-                  <p className="mt-1 inline-flex items-center gap-1 text-xs text-rose-500">
-                    <AlertCircle className="h-3 w-3" /> {errors.message}
-                  </p>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#C8FF00] px-6 py-3 font-grotesk text-xs font-bold uppercase tracking-wider text-[#050814] transition hover:bg-[#dcff66]"
-              >
-                <Send className="h-3.5 w-3.5" />
-                Validate &amp; Format Enquiry Brief
-              </button>
-
-              {preparedBrief && (
-                <div className="mt-6 rounded-2xl border border-[#84CC16]/45 surface-input p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono-tech text-[11px] uppercase tracking-wider text-lime-accent">
-                      Brief Ready (Not Auto-Sent — Copy &amp; Submit via Official Portal)
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleCopy}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#84CC16]/40 px-3 py-1 font-grotesk text-xs font-semibold text-lime-accent"
-                    >
-                      {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                      {copied ? 'Copied' : 'Copy Brief'}
-                    </button>
-                  </div>
-                  <pre className="mt-3 whitespace-pre-wrap font-mono-tech text-xs text-ink-secondary">
-                    {preparedBrief}
-                  </pre>
-                  <div className="mt-4">
-                    <a
-                      href={OFFICIAL_LINKS.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-grotesk text-xs font-bold text-lime-accent hover:underline"
-                    >
-                      Proceed to interactup.in to submit <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
-              )}
-            </form>
           </div>
         </div>
-      </div>
+      </header>
+
+      {/* Pathways */}
+      <section className="py-12 sm:py-16">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <Reveal>
+                <p className="eu-eyebrow">Choose a pathway</p>
+                <div className="mt-4 grid grid-cols-2 gap-px" style={{ backgroundColor: 'var(--border-subtle)' }}>
+                  {PATHWAYS.map((item) => {
+                    const isActive = item.id === pathway;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          playCue('click');
+                          setPathway(item.id);
+                        }}
+                        aria-pressed={isActive}
+                        className="p-4 text-left transition-colors"
+                        style={{
+                          backgroundColor: isActive ? 'var(--brand-teal)' : 'var(--bg-void)',
+                          color: isActive ? '#F3F0E8' : 'var(--text-primary)',
+                        }}
+                      >
+                        <span className="block text-[13px] font-semibold leading-tight">
+                          {item.label}
+                        </span>
+                        <span
+                          className="mt-1 block text-[10px] uppercase tracking-[0.1em]"
+                          style={{ color: isActive ? 'rgba(243,240,232,0.6)' : 'var(--text-muted)' }}
+                        >
+                          {isActive ? 'Selected' : 'Enquire'}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-6">
+                  <h2 className="eu-display text-[1.4rem] leading-tight sm:text-[1.6rem]">
+                    {active.headline}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{active.detail}</p>
+                </div>
+
+                <div className="mt-7 border-t pt-5" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <p className="eu-eyebrow-muted">What happens next</p>
+                  <ol className="mt-3 space-y-2.5">
+                    {[
+                      'You prepare a formatted enquiry in this browser.',
+                      'Copy it and send it through an official InteractUp channel.',
+                      'The relevant team responds with next steps.',
+                    ].map((step, index) => (
+                      <li key={step} className="flex gap-3 text-[13px] leading-relaxed text-ink-secondary">
+                        <span className="eu-index-numeral pt-0.5">{String(index + 1).padStart(2, '0')}</span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="mt-6 flex gap-2">
+                  <a
+                    href={OFFICIAL_LINKS.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="eu-btn eu-btn-outline px-4 py-2.5 text-[11px]"
+                  >
+                    <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                    LinkedIn
+                  </a>
+                  <a
+                    href={OFFICIAL_LINKS.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="eu-btn eu-btn-outline px-4 py-2.5 text-[11px]"
+                  >
+                    <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+                    Instagram
+                  </a>
+                </div>
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-7">
+              <Reveal delay={0.06}>
+                <EnquiryForm
+                  key={pathway}
+                  pathway={pathway}
+                  id="contact-enquiry"
+                  heading={active.label === 'General' ? 'General enquiry' : `${active.label} enquiry`}
+                  intro="Fields marked * are required. Validation runs as you submit — nothing leaves your browser."
+                  submitLabel={active.submitLabel}
+                />
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Closing */}
+      <section className="border-t py-12 sm:py-14" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <SectionHeading
+                eyebrow="Before you write"
+                title="A useful brief saves a week."
+                lead="Tell us the outcome you want and the constraint you are working with. One clear paragraph beats a brochure."
+              />
+            </div>
+            <div className="lg:col-span-4 lg:text-right">
+              <a
+                href={OFFICIAL_LINKS.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eu-underline-link"
+              >
+                interactup.in
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 };

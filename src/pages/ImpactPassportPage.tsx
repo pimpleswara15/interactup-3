@@ -191,7 +191,7 @@ export const ImpactPassportPage: React.FC = () => {
 
   const copyShareSnapshot = async () => {
     const snapshot = [
-      `INTERACTUP 3.0 — IMPACT PASSPORT (LOCAL PROTOTYPE)`,
+      `INTERACTUP — IMPACT PASSPORT (LOCAL PROTOTYPE)`,
       `Name: ${profile.name}`,
       `Stream: ${profile.stream} | Campus: ${profile.institution}`,
       `Career Goal: ${profile.careerGoal}`,
@@ -293,7 +293,7 @@ export const ImpactPassportPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-theme pb-5">
               <div>
                 <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-lime-accent">
-                  INTERACTUP 3.0 // SHAREABLE IMPACT PASSPORT
+                  INTERACTUP // SHAREABLE IMPACT PASSPORT
                 </span>
                 <h2 className="mt-1 font-display text-3xl font-extrabold text-ink">
                   {profile.name}

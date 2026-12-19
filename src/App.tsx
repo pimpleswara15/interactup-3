@@ -8,7 +8,7 @@ import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { JoinModal } from './components/layout/JoinModal';
-import { MobileBottomNav } from './components/layout/MobileBottomNav';
+import { MobileBottomNav, PLATFORM_ROUTES } from './components/layout/MobileBottomNav';
 import { CursorSpotlight } from './components/ui/CursorSpotlight';
 const AuthPage = lazy(() =>
   import('./pages/AuthPage').then((m) => ({ default: m.AuthPage }))
@@ -48,6 +48,21 @@ const DimensionPage = lazy(() =>
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
+const InitiativesPage = lazy(() =>
+  import('./pages/InitiativesPage').then((m) => ({ default: m.InitiativesPage }))
+);
+const ImpactPage = lazy(() =>
+  import('./pages/ImpactPage').then((m) => ({ default: m.ImpactPage }))
+);
+const CampusClubsPage = lazy(() =>
+  import('./pages/CampusClubsPage').then((m) => ({ default: m.CampusClubsPage }))
+);
+const PartnershipsPage = lazy(() =>
+  import('./pages/PartnershipsPage').then((m) => ({ default: m.PartnershipsPage }))
+);
+const PlatformPage = lazy(() =>
+  import('./pages/PlatformPage').then((m) => ({ default: m.PlatformPage }))
+);
 const CommunitiesPage = lazy(() =>
   import('./pages/CommunitiesPage').then((m) => ({ default: m.CommunitiesPage }))
 );
@@ -60,22 +75,32 @@ const LiveProjectsPage = lazy(() =>
 const EventsPage = lazy(() =>
   import('./pages/EventsPage').then((m) => ({ default: m.EventsPage }))
 );
-const PartnersPage = lazy(() =>
-  import('./pages/PartnersPage').then((m) => ({ default: m.PartnersPage }))
-);
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
 
 const PageLoadingFallback: React.FC = () => (
   <div className="flex min-h-[60vh] items-center justify-center pt-24">
-    <div className="glass-panel rounded-2xl px-6 py-4 text-center">
-      <p className="font-mono-tech text-xs uppercase tracking-widest text-lime-accent">
-        Loading Youthverse Module...
-      </p>
-    </div>
+    <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+      Loading…
+    </p>
   </div>
 );
+
+/** Reserves space for the fixed mobile app toolbar on platform routes. */
+const MainRegion: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { pathname } = useLocation();
+  const hasBottomNav = PLATFORM_ROUTES.some((route) => pathname.startsWith(route));
+
+  return (
+    <div
+      id="main-region"
+      className={hasBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0' : undefined}
+    >
+      {children}
+    </div>
+  );
+};
 
 const ScrollManager: React.FC = () => {
   const { pathname, hash } = useLocation();
@@ -107,13 +132,13 @@ export const App: React.FC = () => {
             <div className="noise-overlay surface-page relative min-h-screen transition-colors duration-300">
               <a
                 href="#main-region"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#C8FF45] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-[#080B18]"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#142D3B] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-[#F3F0E8]"
               >
                 Skip to main content
               </a>
               <CursorSpotlight />
               <Navbar onOpenJoin={() => setJoinOpen(true)} />
-              <div id="main-region">
+              <MainRegion>
                 <Suspense fallback={<PageLoadingFallback />}>
                   <Routes>
                     <Route path="/" element={<HomePage onOpenJoin={() => setJoinOpen(true)} />} />
@@ -126,11 +151,16 @@ export const App: React.FC = () => {
                     <Route path="/arena" element={<ChallengeArenaPage />} />
                     <Route path="/dimension/:slug" element={<DimensionPage />} />
                     <Route path="/about" element={<AboutPage />} />
+                    <Route path="/initiatives" element={<InitiativesPage />} />
+                    <Route path="/impact" element={<ImpactPage />} />
+                    <Route path="/campus-clubs" element={<CampusClubsPage />} />
+                    <Route path="/partnerships" element={<PartnershipsPage />} />
+                    <Route path="/partners" element={<PartnershipsPage />} />
+                    <Route path="/platform" element={<PlatformPage />} />
                     <Route path="/communities" element={<CommunitiesPage />} />
                     <Route path="/campus-network" element={<CampusNetworkPage />} />
                     <Route path="/live-projects" element={<LiveProjectsPage />} />
                     <Route path="/events" element={<EventsPage />} />
-                    <Route path="/partners" element={<PartnersPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/auth" element={<AuthPage />} />
                     <Route
@@ -144,7 +174,7 @@ export const App: React.FC = () => {
                     <Route path="*" element={<HomePage onOpenJoin={() => setJoinOpen(true)} />} />
                   </Routes>
                 </Suspense>
-              </div>
+              </MainRegion>
               <Footer />
               <MobileBottomNav />
               <JoinModal isOpen={joinOpen} onClose={() => setJoinOpen(false)} />

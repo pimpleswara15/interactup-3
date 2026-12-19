@@ -57,7 +57,7 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose }) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.22 }}
-            className="glass-panel-lime relative z-10 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-8 shadow-2xl"
+            className="glass-panel-lime relative z-10 max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 sm:pb-8 shadow-2xl"
           >
             <button
               onClick={() => {
@@ -101,13 +101,13 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose }) => {
                   onChange={(e) => setNameInput(e.target.value)}
                   placeholder="Your display name"
                   aria-label="Explorer display name"
-                  className="rounded-xl border border-theme surface-card px-3 py-2 text-xs text-ink focus:border-[#8657FF] focus:outline-none"
+                  className="rounded-xl border border-theme surface-card px-3 py-2 text-base text-ink focus:border-[#8657FF] focus:outline-none sm:text-xs"
                 />
                 <select
                   value={roleInput}
                   onChange={(e) => setRoleInput(e.target.value as UserRole)}
                   aria-label="Select your role"
-                  className="rounded-xl border border-theme surface-card px-3 py-2 text-xs text-ink focus:border-[#8657FF] focus:outline-none"
+                  className="rounded-xl border border-theme surface-card px-3 py-2 text-base text-ink focus:border-[#8657FF] focus:outline-none sm:text-xs"
                 >
                   <option value="student">Student / Young Professional</option>
                   <option value="college">College / Institution</option>
@@ -169,7 +169,7 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose }) => {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-muted group-hover:text-ink" />
               </a>
 
-              <div className="grid gap-2.5 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-3 sm:grid-cols-3">
                 <Link
                   to="/worlds/skillverse"
                   onClick={() => {

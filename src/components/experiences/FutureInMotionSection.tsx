@@ -48,7 +48,7 @@ export const FutureInMotionSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="no-scrollbar mt-8 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+        <div className="mt-8 flex flex-wrap items-center gap-2">
           {JOURNEY_STAGES.map((stage, idx) => {
             const active = idx === activeIndex;
             const passed = idx < activeIndex;

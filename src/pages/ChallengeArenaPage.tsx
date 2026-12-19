@@ -148,7 +148,7 @@ export const ChallengeArenaPage: React.FC = () => {
         </div>
 
         <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+          <div className="flex flex-wrap gap-2">
             {ARENA_CATEGORIES.map((cat) => (
               <button
                 key={cat}
@@ -287,7 +287,7 @@ export const ChallengeArenaPage: React.FC = () => {
               initial={{ opacity: 0, y: 18, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 18, scale: 0.97 }}
-              className="glass-panel-lime relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-5 sm:p-8"
+              className="glass-panel-lime relative z-10 max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-8 sm:pb-8"
             >
               <button
                 onClick={() => {

@@ -22,7 +22,7 @@ export const DimensionPage: React.FC = () => {
             Back to Universe
           </Link>
 
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+          <div className="flex flex-wrap gap-2">
             {DIMENSIONS_DATA.map((d) => {
               const active = d.slug === portal.slug;
               return (

@@ -29,8 +29,8 @@ export const CursorSpotlight: React.FC = () => {
       className="pointer-events-none fixed inset-0 z-10 transition-opacity duration-300"
       style={{
         background: isDark
-          ? `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(200, 255, 0, 0.05), rgba(124, 58, 237, 0.04) 40%, transparent 72%)`
-          : `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(124, 58, 237, 0.05), rgba(132, 204, 22, 0.04) 40%, transparent 72%)`,
+          ? `radial-gradient(560px circle at ${pos.x}px ${pos.y}px, rgba(221, 138, 100, 0.045), transparent 68%)`
+          : `radial-gradient(560px circle at ${pos.x}px ${pos.y}px, rgba(198, 106, 69, 0.05), transparent 68%)`,
       }}
     />
   );

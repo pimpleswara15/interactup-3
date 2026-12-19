@@ -34,7 +34,7 @@ export const EventsPage: React.FC = () => {
           hosted by InteractUp.
         </p>
 
-        <div className="no-scrollbar mt-8 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+        <div className="mt-8 flex flex-wrap gap-2">
           {TYPES.map((type) => (
             <button
               key={type}

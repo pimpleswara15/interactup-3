@@ -21,19 +21,19 @@ function createCentralGlobeTexture(isDark: boolean): THREE.CanvasTexture {
   if (ctx) {
     const grad = ctx.createLinearGradient(0, 0, 0, 256);
     if (isDark) {
-      grad.addColorStop(0, '#12183A');
-      grad.addColorStop(0.5, '#0A1026');
-      grad.addColorStop(1, '#1A1140');
+      grad.addColorStop(0, '#3A7D8C');
+      grad.addColorStop(0.5, '#1F4A5C');
+      grad.addColorStop(1, '#17323F');
     } else {
-      grad.addColorStop(0, '#E0E7FF');
-      grad.addColorStop(0.5, '#C7D2FE');
-      grad.addColorStop(1, '#DDD6FE');
+      grad.addColorStop(0, '#26586B');
+      grad.addColorStop(0.5, '#142D3B');
+      grad.addColorStop(1, '#0E222C');
     }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 256);
 
     // Subtle latitude/longitude meridian lines
-    ctx.strokeStyle = isDark ? 'rgba(200, 255, 69, 0.18)' : 'rgba(134, 87, 255, 0.28)';
+    ctx.strokeStyle = isDark ? 'rgba(243, 240, 232, 0.2)' : 'rgba(243, 240, 232, 0.16)';
     ctx.lineWidth = 1;
     for (let x = 0; x < 512; x += 32) {
       ctx.beginPath();
@@ -55,10 +55,8 @@ function createCentralGlobeTexture(isDark: boolean): THREE.CanvasTexture {
       const r = 2 + (i % 4) * 1.4;
       ctx.fillStyle =
         i % 3 === 0
-          ? isDark
-            ? 'rgba(200, 255, 69, 0.72)'
-            : 'rgba(101, 163, 13, 0.72)'
-          : 'rgba(134, 87, 255, 0.65)';
+          ? 'rgba(198, 106, 69, 0.9)'
+          : 'rgba(243, 240, 232, 0.55)';
       ctx.beginPath();
       ctx.arc(px, py, r, 0, Math.PI * 2);
       ctx.fill();
@@ -130,10 +128,10 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || 800;
-    const height = container.clientHeight || 540;
-    const isMobile = width < 640;
-    const isTablet = width >= 640 && width < 1024;
+    const width = container.clientWidth || Math.min(window.innerWidth, 520);
+    const height = container.clientHeight || 380;
+    const isMobile = width < 520;
+    const isTablet = width >= 520 && width < 900;
     const orbitScale = isMobile ? 0.72 : isTablet ? 0.88 : 1;
 
     let renderer: THREE.WebGLRenderer;
@@ -156,22 +154,35 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(isMobile ? 48 : 44, width / height, 0.1, 180);
+    const fov = isMobile ? 48 : 44;
+    const camera = new THREE.PerspectiveCamera(fov, width / height, 0.1, 180);
 
-    // Responsive overview framing so big central globe + all 4 orbits stay comfortably inside viewport
-    const overviewCamPos = new THREE.Vector3(
-      0,
-      isMobile ? 5.9 : isTablet ? 5.2 : 4.8,
-      isMobile ? 14.2 : isTablet ? 12.6 : 12.2
-    );
+    /**
+     * Frame the whole orbital system for any container shape. The hero stage is a
+     * tall column on desktop and a short band on phones, so the camera distance is
+     * derived from the horizontal field of view rather than a fixed position.
+     */
+    const maxOrbitExtent =
+      (worlds.length > 0
+        ? Math.max(...worlds.map((world) => world.orbitRadius * orbitScale))
+        : 6.5) + 1.1;
+
+    const computeOverviewPos = (w: number, h: number) => {
+      const aspect = Math.max(w / h, 0.55);
+      const fitDistance = maxOrbitExtent / (Math.tan(((fov * Math.PI) / 180) / 2) * aspect);
+      const distance = Math.max(10.4, Math.min(fitDistance, 30));
+      return new THREE.Vector3(0, distance * 0.35, distance);
+    };
+
+    const overviewCamPos = computeOverviewPos(width, height);
     const overviewLookAt = new THREE.Vector3(0, 0, 0);
     camera.position.copy(overviewCamPos);
     camera.lookAt(overviewLookAt);
 
     // Lighting & shadows tailored for Dark and Light mode
     const ambientLight = new THREE.AmbientLight(
-      isDark ? '#A7A5C5' : '#FFFFFF',
-      isDark ? 0.7 : 1.15
+      isDark ? '#93A6A5' : '#F3F0E8',
+      isDark ? 0.62 : 1.05
     );
     scene.add(ambientLight);
 
@@ -185,14 +196,14 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
     scene.add(keyLight);
 
     const coreLight = new THREE.PointLight(
-      isDark ? '#C8FF45' : '#8657FF',
-      isDark ? 2.4 : 1.8,
+      isDark ? '#DD8A64' : '#C66A45',
+      isDark ? 2.2 : 1.5,
       30
     );
     coreLight.position.set(0, 0.4, 0);
     scene.add(coreLight);
 
-    const rimLight = new THREE.DirectionalLight('#8657FF', isDark ? 1.0 : 0.65);
+    const rimLight = new THREE.DirectionalLight('#2E6A78', isDark ? 0.9 : 0.55);
     rimLight.position.set(-10, -5, -7);
     scene.add(rimLight);
 
@@ -213,8 +224,8 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
       map: centralTex,
       roughness: 0.36,
       metalness: 0.25,
-      emissive: new THREE.Color(isDark ? '#191445' : '#4C1D95'),
-      emissiveIntensity: isDark ? 0.55 : 0.14,
+      emissive: new THREE.Color(isDark ? '#1F4A5C' : '#142D3B'),
+      emissiveIntensity: isDark ? 0.35 : 0.16,
     });
     const centralGlobe = new THREE.Mesh(globeGeo, globeMat);
     centralGlobe.castShadow = !isMobile;
@@ -226,7 +237,7 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
     // Geodesic wireframe network shell around the central globe
     const netGeo = new THREE.IcosahedronGeometry(centralRadius * 1.035, 2);
     const netMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(isDark ? '#C8FF45' : '#8657FF'),
+      color: new THREE.Color(isDark ? '#E9A184' : '#C66A45'),
       wireframe: true,
       transparent: true,
       opacity: isDark ? 0.2 : 0.18,
@@ -239,7 +250,7 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
     // Atmospheric outer halo shell around the central globe
     const atmoGeo = new THREE.SphereGeometry(centralRadius * 1.14, 32, 32);
     const atmoMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(isDark ? '#8657FF' : '#C8FF45'),
+      color: new THREE.Color(isDark ? '#7FB6C2' : '#2E6A78'),
       transparent: true,
       opacity: isDark ? 0.12 : 0.1,
       side: THREE.BackSide,
@@ -251,7 +262,7 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
     // Dual inclined glowing rings hugging the central INTERACTUP globe
     const eqRingGeo1 = new THREE.TorusGeometry(centralRadius * 1.26, 0.018, 12, 96);
     const eqRingMat1 = new THREE.MeshBasicMaterial({
-      color: isDark ? '#C8FF45' : '#65A30D',
+      color: isDark ? '#DD8A64' : '#C66A45',
       transparent: true,
       opacity: 0.55,
     });
@@ -264,7 +275,7 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
 
     const eqRingGeo2 = new THREE.TorusGeometry(centralRadius * 1.38, 0.012, 10, 96);
     const eqRingMat2 = new THREE.MeshBasicMaterial({
-      color: '#8657FF',
+      color: '#2E6A78',
       transparent: true,
       opacity: 0.42,
     });
@@ -279,9 +290,9 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
     const starCount = isMobile ? 220 : 560;
     const starPositions = new Float32Array(starCount * 3);
     const starColors = new Float32Array(starCount * 3);
-    const cLime = new THREE.Color('#C8FF45');
-    const cViolet = new THREE.Color('#8657FF');
-    const cMuted = new THREE.Color(isDark ? '#A7A5C5' : '#64748B');
+    const cLime = new THREE.Color('#C66A45');
+    const cViolet = new THREE.Color('#2E6A78');
+    const cMuted = new THREE.Color(isDark ? '#93A6A5' : '#8A9AA0');
 
     for (let i = 0; i < starCount; i++) {
       const r = 10 + Math.random() * 20;
@@ -301,10 +312,12 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
     dustGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
     dustGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
     const dustMat = new THREE.PointsMaterial({
-      size: isMobile ? 0.085 : 0.075,
+      // Fixed pixel size: distance-scaled points near the camera read as grey squares.
+      size: isMobile ? 1.4 : 1.6,
+      sizeAttenuation: false,
       vertexColors: true,
       transparent: true,
-      opacity: isDark ? 0.8 : 0.52,
+      opacity: isDark ? 0.75 : 0.45,
     });
     const starField = new THREE.Points(dustGeo, dustMat);
     scene.add(starField);
@@ -428,7 +441,7 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
       // Decorative orbiting moon
       const moonGeo = new THREE.SphereGeometry(scaledPlanetR * 0.22, 14, 14);
       const moonMat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(idx % 2 === 0 ? '#F5F5F0' : '#C8FF45'),
+        color: new THREE.Color(idx % 2 === 0 ? '#F3F0E8' : '#C66A45'),
         emissive: new THREE.Color(world.primaryColor),
         emissiveIntensity: 0.28,
       });
@@ -546,11 +559,12 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
 
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 800;
-      const h = container.clientHeight || 540;
+      const w = container.clientWidth || Math.min(window.innerWidth, 520);
+      const h = container.clientHeight || 380;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      overviewCamPos.copy(computeOverviewPos(w, h));
     };
     window.addEventListener('resize', handleResize);
 
@@ -562,8 +576,24 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
     let animId = 0;
     const clock = new THREE.Clock();
 
+    // Render only while the stage is on screen, so the hero stays cheap while scrolling.
+    let isStageVisible = true;
+    const visibilityObserver =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                isStageVisible = entry.isIntersecting;
+              });
+            },
+            { threshold: 0 }
+          )
+        : null;
+    visibilityObserver?.observe(container);
+
     const animate = () => {
       animId = requestAnimationFrame(animate);
+      if (!isStageVisible || document.hidden) return;
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
 
@@ -644,6 +674,7 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('resize', handleResize);
+      visibilityObserver?.disconnect();
       renderer.dispose();
       disposableGeos.forEach((g) => g.dispose());
       disposableMats.forEach((m) => m.dispose());
@@ -653,20 +684,22 @@ export const YouthverseScene3D: React.FC<YouthverseScene3DProps> = ({
 
   if (!webglReady) {
     return (
-      <div className="surface-card flex h-full w-full flex-col items-center justify-center rounded-3xl border p-6 text-center">
-        <Sparkles className="h-8 w-8 text-lime-accent" />
-        <p className="mt-3 font-display text-xl font-bold text-ink">
-          WebGL 3D Unavailable on This Device
+      <div className="bg-editorial-grid flex h-full w-full flex-col items-center justify-center p-6 text-center">
+        <Sparkles className="h-6 w-6" style={{ color: 'var(--brand-terracotta)' }} />
+        <p className="mt-3 font-display text-lg font-bold text-ink">
+          The 3D view is unavailable on this device
         </p>
-        <p className="mt-1 max-w-md text-xs text-ink-secondary">
-          Select any of the four InteractUp worlds below to explore directly.
+        <p className="mt-1 max-w-md text-xs leading-relaxed text-ink-secondary">
+          The four InteractUp worlds are still one click away.
         </p>
-        <div className="mt-5 grid w-full max-w-md grid-cols-2 gap-2.5">
+        <div className="mt-5 grid w-full max-w-md grid-cols-1 gap-px min-[380px]:grid-cols-2" style={{ backgroundColor: 'var(--border-subtle)' }}>
           {worlds.map((w) => (
             <button
               key={w.slug}
+              type="button"
               onClick={() => onFocusWorld(w)}
-              className="rounded-2xl border border-theme surface-input px-3 py-2.5 text-left text-xs font-bold text-ink hover:border-[#84CC16]"
+              className="px-3 py-2.5 text-left text-xs font-semibold text-ink transition-colors hover:text-[var(--brand-terracotta)]"
+              style={{ backgroundColor: 'var(--bg-navy)' }}
             >
               {w.index} · {w.name}
             </button>

@@ -1,86 +1,172 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Light Mode — Clean off-white, soft lavender, subtle lime, crisp dark slate */
+/* ============================================================
+   INTERACTUP — EDITORIAL DESIGN SYSTEM
+   Deep Teal #142D3B · Warm Ivory #F3F0E8 · Terracotta #C66A45
+   Typography: Manrope (display) · DM Sans (text)
+   ============================================================ */
+
 :root,
 html.light {
   color-scheme: light;
-  --bg-void: #f5f5f0;
+
+  --brand-teal: #142d3b;
+  --brand-ivory: #f3f0e8;
+  --brand-terracotta: #c66a45;
+
+  --bg-void: #f3f0e8;
   --bg-navy: #ffffff;
-  --bg-elevated: #ece8fb;
-  --bg-subtle: #ededf5;
-  --surface-glass: rgba(255, 255, 255, 0.86);
-  --surface-glass-lime: rgba(255, 255, 255, 0.92);
-  --border-subtle: rgba(15, 23, 42, 0.1);
-  --border-accent: rgba(101, 163, 13, 0.45);
-  --accent-lime: #c8ff45;
-  --accent-lime-ink: #3f6212;
-  --accent-violet: #8657ff;
-  --accent-purple: #8657ff;
-  --accent-cyan: #0284c7;
-  --text-primary: #080b18;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --grid-line: rgba(8, 11, 24, 0.045);
-  --card-shadow: 0 10px 30px -12px rgba(8, 11, 24, 0.08);
+  --bg-elevated: #eae4d6;
+  --bg-subtle: #ece7db;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --surface-glass-lime: rgba(255, 255, 255, 0.94);
+  --border-subtle: rgba(20, 45, 59, 0.13);
+  --border-strong: rgba(20, 45, 59, 0.3);
+  --border-accent: rgba(198, 106, 69, 0.45);
+
+  --accent-lime: #c66a45;
+  --accent-lime-ink: #a5512e;
+  --accent-violet: #142d3b;
+  --accent-purple: #142d3b;
+  --accent-cyan: #2b6472;
+
+  --text-primary: #142d3b;
+  --text-secondary: #3b535d;
+  --text-muted: #6a7c83;
+
+  --grid-line: rgba(20, 45, 59, 0.05);
+  --card-shadow: 0 26px 60px -46px rgba(20, 45, 59, 0.5);
+
+  --btn-primary-bg: #142d3b;
+  --btn-primary-fg: #f3f0e8;
+  --band-teal-bg: #142d3b;
+  --band-teal-fg: #f3f0e8;
+  --nav-scrolled-bg: rgba(243, 240, 232, 0.94);
 }
 
-/* Dark Mode — Midnight Navy #080B18, Electric Lime #C8FF45, Vivid Violet #8657FF, Soft White #F5F5F0, Muted Lavender #A7A5C5 */
 html.dark {
   color-scheme: dark;
-  --bg-void: #080b18;
-  --bg-navy: #0e1328;
-  --bg-elevated: #141a36;
-  --bg-subtle: #0b0f21;
-  --surface-glass: rgba(14, 19, 40, 0.8);
-  --surface-glass-lime: rgba(14, 19, 40, 0.88);
-  --border-subtle: rgba(167, 165, 197, 0.16);
-  --border-accent: rgba(200, 255, 69, 0.4);
-  --accent-lime: #c8ff45;
-  --accent-lime-ink: #c8ff45;
-  --accent-violet: #8657ff;
-  --accent-purple: #8657ff;
-  --accent-cyan: #38bdf8;
-  --text-primary: #f5f5f0;
-  --text-secondary: #d4d3e6;
-  --text-muted: #a7a5c5;
-  --grid-line: rgba(167, 165, 197, 0.05);
-  --card-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+
+  --brand-teal: #142d3b;
+  --brand-ivory: #f3f0e8;
+  --brand-terracotta: #dd8a64;
+
+  --bg-void: #0c1d26;
+  --bg-navy: #142d3b;
+  --bg-elevated: #1b3a48;
+  --bg-subtle: #102630;
+  --surface-glass: rgba(20, 45, 59, 0.82);
+  --surface-glass-lime: rgba(20, 45, 59, 0.92);
+  --border-subtle: rgba(243, 240, 232, 0.16);
+  --border-strong: rgba(243, 240, 232, 0.32);
+  --border-accent: rgba(221, 138, 100, 0.5);
+
+  --accent-lime: #dd8a64;
+  --accent-lime-ink: #e9a184;
+  --accent-violet: #f3f0e8;
+  --accent-purple: #f3f0e8;
+  --accent-cyan: #7fb6c2;
+
+  --text-primary: #f3f0e8;
+  --text-secondary: #c9d6d6;
+  --text-muted: #93a6a5;
+
+  --grid-line: rgba(243, 240, 232, 0.05);
+  --card-shadow: 0 26px 60px -40px rgba(0, 0, 0, 0.7);
+
+  --btn-primary-bg: #f3f0e8;
+  --btn-primary-fg: #142d3b;
+  --band-teal-bg: #08161d;
+  --band-teal-fg: #f3f0e8;
+  --nav-scrolled-bg: rgba(12, 29, 38, 0.94);
 }
 
 @layer base {
   html {
     background-color: var(--bg-void);
     color: var(--text-primary);
-    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-    overflow-x: clip;
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   body {
     background-color: var(--bg-void);
     color: var(--text-primary);
-    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-    overflow-x: clip;
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
     min-height: 100vh;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-    letter-spacing: -0.025em;
+  /* Grid children default to min-width:auto, which lets long labels push a
+     column past the viewport on phones. Allow every grid cell to shrink. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  img,
+  canvas,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  li,
+  span,
+  div,
+  code {
+    overflow-wrap: break-word;
+  }
+
+  /* Comfortable touch targets without changing desktop density. */
+  @media (max-width: 767px) {
+    button,
+    [role='button'],
+    select,
+    input:not([type='hidden']):not([type='range']),
+    textarea {
+      min-height: 44px;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Manrope', 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -0.032em;
+    font-weight: 700;
   }
 
   .font-grotesk {
-    font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+    font-family: 'Manrope', 'DM Sans', system-ui, sans-serif;
   }
 
+  /* Legacy technical label style, retuned to an editorial kicker */
   .font-mono-tech {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-family: 'Manrope', 'DM Sans', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: rgba(198, 106, 69, 0.28);
+    color: var(--text-primary);
   }
 }
 
-/* Theme-aware semantic surfaces */
+/* ------------------------------------------------------------
+   Theme-aware semantic surfaces (used across every screen)
+   ------------------------------------------------------------ */
 .surface-page {
   background-color: var(--bg-void);
   color: var(--text-primary);
@@ -97,7 +183,7 @@ html.dark {
 }
 
 .surface-input {
-  background-color: var(--bg-void);
+  background-color: var(--bg-navy);
   border-color: var(--border-subtle);
   color: var(--text-primary);
 }
@@ -127,29 +213,29 @@ html.dark {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 72px 72px;
 }
 
 /* Selective glass panel */
 .glass-panel {
   background: var(--surface-glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--card-shadow);
 }
 
 .glass-panel-lime {
   background: var(--surface-glass-lime);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-accent);
   box-shadow: var(--card-shadow);
 }
 
-/* Subtle noise texture overlay */
+/* Subtle paper grain */
 .noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
 }
 
 /* Hide horizontal scrollbar on mobile swipe decks while keeping touch swipe */
@@ -161,7 +247,7 @@ html.dark {
   display: none;
 }
 
-/* Radar sweep keyframe */
+/* Radar sweep keyframe (platform surfaces) */
 @keyframes radar-spin {
   from {
     transform: rotate(0deg);
@@ -182,19 +268,375 @@ html.dark {
   html {
     scroll-behavior: auto;
   }
+  .eu-reveal-safe {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   Editorial primitives
+   ------------------------------------------------------------ */
+.eu-eyebrow {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-lime-ink);
+}
+
+.eu-eyebrow-muted {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eu-hairline {
+  height: 1px;
+  width: 100%;
+  background-color: var(--border-subtle);
+}
+
+.eu-display {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.eu-lead {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .eu-lead {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Keep design-system display in the components layer so Tailwind utilities such
+   as `hidden` can override it on small screens. */
+@layer components {
+  .eu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 2px;
+    padding: 0.9rem 1.5rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+      transform 0.2s ease;
+    cursor: pointer;
+  }
+}
+
+.eu-btn-sm {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .eu-btn-sm {
+    white-space: normal;
+  }
+}
+
+.eu-btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border: 1px solid var(--btn-primary-bg);
+}
+
+.eu-btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.eu-btn-accent {
+  background-color: var(--brand-terracotta);
+  color: #fff8f2;
+  border: 1px solid var(--brand-terracotta);
+}
+
+.eu-btn-accent:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.eu-btn-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.eu-btn-outline:hover {
+  background-color: var(--bg-navy);
+  border-color: var(--text-primary);
+}
+
+.eu-btn-quiet {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.eu-btn-quiet:hover {
+  color: var(--accent-lime-ink);
+}
+
+.eu-card {
+  background-color: var(--bg-navy);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+}
+
+.eu-field {
+  width: 100%;
+  background-color: var(--bg-navy);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.eu-field::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.eu-field:focus {
+  outline: none;
+  border-color: var(--brand-terracotta);
+  box-shadow: 0 0 0 3px rgba(198, 106, 69, 0.14);
+}
+
+.eu-field-label {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.eu-band-teal {
+  background-color: var(--band-teal-bg);
+  color: var(--band-teal-fg);
+}
+
+.eu-band-teal .eu-eyebrow {
+  color: #e0a184;
+}
+
+.eu-band-teal .eu-hairline {
+  background-color: rgba(243, 240, 232, 0.22);
+}
+
+.eu-underline-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 0.25rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.eu-underline-link:hover {
+  color: var(--accent-lime-ink);
+  border-color: var(--accent-lime-ink);
+}
+
+/* 3D stage backdrop — a light, atmospheric field for the Youthverse */
+.eu-stage {
+  background: radial-gradient(120% 120% at 72% 6%, #ffffff 0%, #f5f1e9 44%, #e7e0d2 100%);
+}
+
+@media (max-width: 767px) {
+  .eu-stage {
+    max-height: 70svh;
+  }
+}
+
+html.dark .eu-stage {
+  background: radial-gradient(120% 120% at 72% 6%, #1b3a48 0%, #102833 46%, #0a1a22 100%);
+}
+
+.eu-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--bg-elevated);
+}
+
+.eu-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eu-media-zoom:hover img {
+  transform: scale(1.035);
+}
+
+.eu-index-numeral {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------
+   Brand remap for legacy platform screens
+   (the pre-existing product UI used the lime / violet palette;
+   these overrides fold it into the editorial palette so every
+   route shares one visual identity)
+   ------------------------------------------------------------ */
+.bg-\[\#C8FF00\],
+.bg-\[\#C8FF45\] {
+  background-color: var(--brand-terracotta);
+}
+
+.text-\[\#050814\],
+.text-\[\#080B18\] {
+  color: #fff8f2;
+}
+
+.text-\[\#C8FF00\],
+.text-\[\#C8FF45\] {
+  color: var(--accent-lime-ink);
+}
+
+.hover\:bg-\[\#dcff66\]:hover,
+.hover\:bg-\[\#d8ff70\]:hover {
+  background-color: #b85c39;
+}
+
+.border-\[\#84CC16\],
+.border-\[\#84CC16\]\/45,
+.border-\[\#84CC16\]\/50,
+.border-\[\#84CC16\]\/60 {
+  border-color: var(--border-accent);
+}
+
+.bg-\[\#84CC16\],
+.bg-\[\#65A30D\] {
+  background-color: var(--brand-terracotta);
+}
+
+.bg-\[\#C8FF45\]\/25,
+.bg-\[\#C8FF00\]\/25 {
+  background-color: rgba(198, 106, 69, 0.2);
+}
+
+.bg-\[\#C8FF00\]\/15,
+.bg-\[\#C8FF45\]\/15,
+.bg-\[\#C8FF45\]\/20,
+.bg-\[\#C8FF00\]\/20 {
+  background-color: rgba(198, 106, 69, 0.14);
+}
+
+.hover\:bg-\[\#C8FF45\]\/25:hover,
+.hover\:bg-\[\#C8FF00\]\/25:hover {
+  background-color: rgba(198, 106, 69, 0.22);
+}
+
+.bg-\[\#C8FF45\]\/14 {
+  background-color: rgba(198, 106, 69, 0.08);
+}
+
+.text-\[\#7C3AED\],
+.text-\[\#9D4EDD\],
+.text-\[\#6D28D9\],
+.text-\[\#8657FF\] {
+  color: var(--accent-cyan);
+}
+
+.bg-\[\#8657FF\],
+.bg-\[\#7C3AED\] {
+  background-color: var(--brand-teal);
+}
+
+.bg-\[\#7C3AED\]\/10,
+.bg-\[\#7C3AED\]\/15,
+.bg-\[\#8657FF\]\/18 {
+  background-color: rgba(20, 45, 59, 0.07);
+}
+
+.border-\[\#7C3AED\],
+.border-\[\#7C3AED\]\/40,
+.border-\[\#8657FF\],
+.border-\[\#8657FF\]\/50 {
+  border-color: var(--border-strong);
+}
+
+.hover\:border-\[\#7C3AED\]:hover,
+.hover\:border-\[\#8657FF\]:hover,
+.hover\:border-\[\#84CC16\]:hover {
+  border-color: var(--brand-terracotta);
+}
+
+.bg-\[\#050814\],
+.bg-\[\#080B18\],
+.bg-\[\#0A1024\] {
+  background-color: var(--brand-teal);
+}
+
+.text-\[\#F5F5F0\] {
+  color: var(--brand-ivory);
+}
+
+.bg-\[\#C8FF00\] .text-\[\#050814\],
+.bg-\[\#C8FF45\] .text-\[\#080B18\] {
+  color: #fff8f2;
+}
+
+/* Focus visibility across every interactive surface */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-terracotta);
+  outline-offset: 2px;
 }
 
 /* Custom thin scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-void);
 }
 ::-webkit-scrollbar-thumb {
-  background: #64748b;
-  border-radius: 4px;
+  background: rgba(20, 45, 59, 0.28);
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c8ff00;
+  background: var(--brand-terracotta);
 }

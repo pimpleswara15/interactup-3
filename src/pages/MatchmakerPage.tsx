@@ -502,7 +502,7 @@ export const MatchmakerPage: React.FC = () => {
               <div className="glass-panel rounded-3xl p-5 sm:p-6">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   {/* Status Tabs: Recommended, Saved, Applied, Completed */}
-                  <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+                  <div className="flex flex-wrap gap-2">
                     {(
                       [
                         ['recommended', `All Matches (${recommendations.length})`],
@@ -557,7 +557,7 @@ export const MatchmakerPage: React.FC = () => {
                 </div>
 
                 {/* 6 Category Pills */}
-                <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto border-t border-theme pt-4 sm:flex-wrap">
+                <div className="mt-4 flex flex-wrap gap-2 border-t border-theme pt-4">
                   <button
                     onClick={() => {
                       playCue('click');
@@ -752,7 +752,7 @@ export const MatchmakerPage: React.FC = () => {
               initial={{ opacity: 0, y: 16, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.97 }}
-              className="glass-panel-lime relative z-10 max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-8"
+              className="glass-panel-lime relative z-10 max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 sm:pb-8"
             >
               <button
                 onClick={() => {

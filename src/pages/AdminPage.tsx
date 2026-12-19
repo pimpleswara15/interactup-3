@@ -196,15 +196,15 @@ export const AdminPage: React.FC = () => {
                 orgs.map((o) => (
                   <div
                     key={o.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-theme surface-input p-3 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-theme surface-input p-3 text-xs"
                   >
-                    <div>
-                      <p className="font-bold text-ink">{o.name}</p>
+                    <div className="min-w-0">
+                      <p className="break-words font-bold text-ink">{o.name}</p>
                       <p className="font-mono-tech text-[10px] text-ink-muted">
                         {o.org_type} · {o.verification_status}
                       </p>
                     </div>
-                    <div className="flex gap-1.5">
+                    <div className="flex shrink-0 gap-1.5">
                       <button
                         onClick={() => updateOrgStatus(o.id, 'approved')}
                         aria-label="Approve organization"
@@ -241,15 +241,15 @@ export const AdminPage: React.FC = () => {
                 opps.map((op) => (
                   <div
                     key={op.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-theme surface-input p-3 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-theme surface-input p-3 text-xs"
                   >
-                    <div>
-                      <p className="font-bold text-ink">{op.title}</p>
+                    <div className="min-w-0">
+                      <p className="break-words font-bold text-ink">{op.title}</p>
                       <p className="font-mono-tech text-[10px] text-ink-muted">
                         {op.category} · {op.approval_status}
                       </p>
                     </div>
-                    <div className="flex gap-1.5">
+                    <div className="flex shrink-0 gap-1.5">
                       <button
                         onClick={() => updateOppStatus(op.id, 'approved')}
                         aria-label="Approve opportunity"
@@ -286,15 +286,15 @@ export const AdminPage: React.FC = () => {
                 submissions.map((s) => (
                   <div
                     key={s.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-theme surface-input p-3 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-theme surface-input p-3 text-xs"
                   >
-                    <div>
-                      <p className="font-bold text-ink">{s.project_title || s.challenge_slug}</p>
+                    <div className="min-w-0">
+                      <p className="break-words font-bold text-ink">{s.project_title || s.challenge_slug}</p>
                       <p className="font-mono-tech text-[10px] text-ink-muted">
                         {s.review_status}
                       </p>
                     </div>
-                    <div className="flex gap-1.5">
+                    <div className="flex shrink-0 gap-1.5">
                       <button
                         onClick={() => reviewSubmission(s.id, 'approved')}
                         className="rounded-full bg-[#C8FF45] px-2.5 py-1 text-[10px] font-bold text-[#080B18]"
@@ -327,7 +327,7 @@ export const AdminPage: React.FC = () => {
               {projects.slice(0, 5).map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between gap-2 rounded-2xl border border-theme surface-input p-3 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-theme surface-input p-3 text-xs"
                 >
                   <div>
                     <p className="font-bold text-ink">{p.title}</p>
