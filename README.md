@@ -116,227 +116,60 @@ Impact Passport for showcasing student progress.
 
 🌟 Key Features & Innovation
 
-Feature
-
-Description
-
 Interactive 3D Youthverse
-
 A central 3D environment connecting the four worlds.
-
 Four-World Ecosystem
-
 Organizes student development into four connected dimensions.
-
 Immersive Navigation
-
 Interactive exploration, animations and transitions.
-
-Career Graph
-
-Helps students explore career pathways.
-
-Skill Gap Finder
-
 Supports identifying areas for further skill development.
-
 Impact Passport
-
 Represents achievements, activities and personal growth.
-
-Student Engagement
-
 Encourages participation in challenges and communities.
-
 Personalized Experience
-
-Includes theme and sound preferences.
-
-Responsive Interface
-
-Designed to adapt across different screen sizes.
 
 🎨 Experience & Design
 
 Youthverse explores a different approach to digital platform design by combining:
-
 Interactive 3D elements.
-
 Motion-based visual experiences.
-
 Animated transitions.
-
 Exploration-oriented navigation.
-
 Structured visual storytelling.
-
 Interactive student development spaces.
-
 The objective is to make platform exploration more engaging while keeping the experience meaningful and accessible.
 
 🛠️ Technology Stack
 
-Technology
-
-Purpose
-
-React
-
-Component-based user interface
-
-TypeScript
-
-Type-safe development
-
-Vite
-
-Development and build tooling
-
-Three.js
-
-Interactive 3D environment
-
-Framer Motion
-
-Animations and transitions
-
-Tailwind CSS
-
-Styling and responsive layouts
-
-Supabase
-
-Authentication and backend services
-
-HTML, CSS, JavaScript
-
-Web development fundamentals
-
-Vercel
-
-Deployment and hosting
-
-GitHub
-
-Source code management
-
-Google Antigravity
-
-Development environment
-
-🏗️ System Architecture
-
-The platform follows a modern web application architecture:
-
-Frontend
-
-React and TypeScript.
-
-Reusable UI components.
-
-Interactive 3D experience using Three.js.
-
-Motion and animation using Framer Motion.
-
-Backend
-
-Supabase integration.
-
-Authentication services.
-
-Database structures for platform-related information.
-
-Row Level Security policies for data-access control.
-
-Deployment
-
-Vercel hosting.
-
-GitHub source code repository.
-
-Note: Backend structures and integrations are part of the project. Not all database operations, authentication workflows and end-to-end user interactions have been fully tested.
-
-⚙️ Getting Started
-
-Follow these steps to run the project locally.
-
-Prerequisites
-
-Node.js
-
-npm
-
-Git
-
-1. Clone the Repository
-
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-
-2. Navigate to the Project
-
-cd <PROJECT_FOLDER>
-
-3. Install Dependencies
-
-npm install
-
-4. Configure Environment Variables
-
-Create a .env file in the project root and add the Supabase configuration required by the application.
-
-Use the exact variable names expected by the project's Supabase configuration.
-
-Never commit your .env file, API secrets or private credentials.
-
-5. Start the Development Server
-
-npm run dev
-
-Open the local URL displayed in your terminal.
-
-6. Create a Production Build
-
-npm run build
+React-Component-based user interface
+TypeScript-Type-safe development
+Vite-Development and build tooling
+Three.js-Interactive 3D environment
+Framer Motion-Animations and transitions
+Tailwind CSS-Styling and responsive layouts
+Supabase-Authentication and backend services
+HTML, CSS, JavaScript-Web development fundamentals
+Vercel-Deployment and hosting
+GitHub-Source code management
+Google Antigravity,VS code-Development environment
 
 🔮 Future Scope
 
 Youthverse can evolve into a more comprehensive student development ecosystem through:
-
 Fully integrated student profiles and personalized dashboards.
-
 Live opportunity applications and tracking.
-
 Advanced student and industry networking.
-
 AI-assisted skill analysis and recommendations.
-
 Expanded challenges and competitions.
-
 Verified achievements and certificates.
-
 Shareable student portfolios.
-
 Stronger college and industry integration.
-
 Enhanced mobile experiences.
-
 Advanced interactive 3D environments.
 
 🤖 AI-Assisted Development Disclosure
 
 AI-assisted tools supported different stages of the development process, including brainstorming, concept refinement, UI/UX exploration, development assistance, debugging and documentation.
-
-Tools used:
-
-Google Antigravity
-
-Claude
-
-Gemini
-
-ChatGPT
-
-These tools served as development-support resources during the project workflow.
 
 🎯 Our Mission
 
