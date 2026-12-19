@@ -70,6 +70,116 @@ export const CareerGraphCanvas: React.FC<CareerGraphCanvasProps> = ({
         </div>
       </div>
 
+      {/* Mobile node map: readable, full-width controls instead of a shrunken SVG. */}
+      <div className="sm:hidden">
+        <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-lime-accent">
+          MOBILE NODE MAP // TAP TO EXPLORE
+        </p>
+        <div className="mt-2 grid grid-cols-1 gap-2">
+          {CAREER_PATHS.map((path) => {
+            const gap = analyzeSkillGap(path, userSkills, userInterests);
+            const active = path.id === selectedPath.id;
+            const goal = userGoal === path.title;
+
+            return (
+              <button
+                key={`mobile-path-${path.id}`}
+                type="button"
+                onClick={() => {
+                  onSelectPath(path);
+                  onSelectNode?.({ kind: 'path', path });
+                }}
+                className={`flex min-h-[52px] w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition ${
+                  active ? 'border-[#84CC16] bg-[#C8FF45]/16' : 'border-theme surface-card'
+                }`}
+              >
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-ink">{path.title}</span>
+                  <span className="mt-0.5 block font-mono-tech text-[10px] uppercase text-ink-muted">
+                    {gap.readinessPct}% fit{goal ? ' · current goal' : ''}
+                  </span>
+                </span>
+                <span className="shrink-0 rounded-full border border-theme px-2.5 py-1 font-mono-tech text-[10px] font-bold text-ink-secondary">
+                  {active ? 'OPEN' : 'EXPLORE'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-3 rounded-2xl border border-theme surface-input p-4">
+          <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-lime-accent">
+            {selectedPath.title} · connected nodes
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {selectedPath.requiredSkills.map((skill) => {
+              const owned = userSkills.includes(skill);
+              return (
+                <button
+                  key={`mobile-skill-${skill}`}
+                  type="button"
+                  onClick={() => onSelectNode?.({ kind: 'skill', name: skill, owned })}
+                  className={`min-h-[44px] rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
+                    owned
+                      ? 'border-[#84CC16] bg-[#C8FF45]/18 text-ink'
+                      : 'border-[#8657FF]/50 surface-card text-ink-secondary'
+                  }`}
+                >
+                  {owned ? '✓' : '+'} {skill}
+                </button>
+              );
+            })}
+            {primaryInterest && (
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectNode?.({ kind: 'interest', name: primaryInterest, active: hasInterest })
+                }
+                className={`min-h-[44px] rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
+                  hasInterest
+                    ? 'border-[#8657FF] bg-[#8657FF] text-white'
+                    : 'border-[#8657FF]/50 surface-card text-ink-secondary'
+                }`}
+              >
+                ★ {primaryInterest}
+              </button>
+            )}
+            {linkedOpps.map((opp) => (
+              <button
+                key={`mobile-opp-${opp.id}`}
+                type="button"
+                onClick={() =>
+                  onSelectNode?.({
+                    kind: 'opportunity',
+                    id: opp.id,
+                    title: opp.title,
+                    oppKind: opp.kind,
+                  })
+                }
+                className="min-h-[44px] rounded-full border border-sky-400/60 surface-card px-3.5 py-2 text-xs font-semibold text-ink-secondary transition"
+              >
+                {opp.kind}: {opp.title}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() =>
+                onSelectNode?.({
+                  kind: 'milestone',
+                  unlockedCount: unlockedMilestonesCount,
+                  totalCount: totalMilestonesCount,
+                  progressPct: passportProgressPct,
+                })
+              }
+              className="min-h-[44px] rounded-full border border-[#84CC16]/60 bg-[#C8FF45]/12 px-3.5 py-2 text-xs font-semibold text-ink-secondary transition"
+            >
+              Milestones {unlockedMilestonesCount}/{totalMilestonesCount} ({passportProgressPct}%)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="hidden sm:block">
       <svg
         viewBox="0 0 1000 620"
         className={`w-full select-none ${compact ? 'max-h-[340px] sm:max-h-[390px]' : 'max-h-[510px]'}`}
@@ -433,6 +543,7 @@ export const CareerGraphCanvas: React.FC<CareerGraphCanvasProps> = ({
           );
         })}
       </svg>
+      </div>
     </div>
   );
 };

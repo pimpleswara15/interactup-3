@@ -72,8 +72,8 @@ export const InteractUpGlobe: React.FC<InteractUpGlobeProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || 560;
-    const height = container.clientHeight || 500;
+    const width = container.clientWidth || Math.min(window.innerWidth, 520);
+    const height = container.clientHeight || 420;
     const isMobile = width < 640;
 
     let renderer: THREE.WebGLRenderer;
@@ -368,8 +368,8 @@ export const InteractUpGlobe: React.FC<InteractUpGlobeProps> = ({
 
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 560;
-      const h = container.clientHeight || 500;
+      const w = container.clientWidth || Math.min(window.innerWidth, 520);
+      const h = container.clientHeight || 420;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -486,7 +486,10 @@ export const InteractUpGlobe: React.FC<InteractUpGlobeProps> = ({
         <div
           className="glass-panel-lime pointer-events-none absolute z-20 max-w-[230px] -translate-x-1/2 -translate-y-full rounded-xl px-3 py-2 shadow-2xl"
           style={{
-            left: Math.min(Math.max(hoveredInfo.x, 110), 420),
+            left: Math.min(
+              Math.max(hoveredInfo.x, 110),
+              Math.max(110, (containerRef.current?.clientWidth ?? 420) - 110),
+            ),
             top: Math.max(hoveredInfo.y - 12, 60),
           }}
         >

@@ -148,4 +148,6 @@ export const VERIFIED_EVENTS: VerifiedEventRecord[] = [
 export const OFFICIAL_LINKS = {
   website: 'https://www.interactup.in/',
   unstop: 'https://unstop.com/',
+  linkedin: 'https://www.linkedin.com/company/interactup/',
+  instagram: 'https://www.instagram.com/interactup',
 };

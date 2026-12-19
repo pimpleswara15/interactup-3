@@ -103,7 +103,7 @@ export const SkillGapFinderPage: React.FC = () => {
           <p className="font-mono-tech text-[11px] uppercase tracking-wider text-ink-muted">
             Select Career Goal to Analyze
           </p>
-          <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+          <div className="mt-3 flex flex-wrap gap-2">
             {CAREER_PATHS.map((path) => {
               const active = path.id === selectedPath.id;
               return (

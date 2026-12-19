@@ -125,7 +125,7 @@ export const DashboardPage: React.FC = () => {
         {/* Role Experience Switcher */}
         <div className="border-b border-theme pb-6">
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-lime-accent">
-            InteractUp 3.0 // Role-Adaptive Workspace
+            InteractUp // Role-Adaptive Workspace
           </span>
           <h1 className="mt-2 font-display text-3xl font-extrabold text-ink sm:text-5xl">
             {userRole === 'student' && 'PERSONAL PROGRESS DASHBOARD.'}
@@ -144,7 +144,7 @@ export const DashboardPage: React.FC = () => {
               'Tailored for peer organizers co-hosting speaking circles, Co-Founder meets, and cross-stream initiatives.'}
           </p>
 
-          <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+          <div className="mt-5 flex flex-wrap gap-2">
             {ROLE_TABS.map((tab) => {
               const active = userRole === tab.role;
               return (
@@ -303,8 +303,8 @@ export const DashboardPage: React.FC = () => {
 
                 {/* Tracked Opportunities Quick List */}
                 <div className="mt-5 border-t border-theme pt-4">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase text-ink-muted">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex min-w-0 items-center gap-1.5 font-mono-tech text-[10px] uppercase text-ink-muted">
                       <Bookmark className="h-3.5 w-3.5 text-lime-accent" /> Saved &amp; Applied
                       Opportunities
                     </span>
@@ -325,9 +325,9 @@ export const DashboardPage: React.FC = () => {
                       {trackedOpps.slice(0, 3).map((opp) => (
                         <div
                           key={opp.id}
-                          className="flex items-center justify-between rounded-xl border border-theme surface-input px-3 py-2 text-xs"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-theme surface-input px-3 py-2 text-xs"
                         >
-                          <span className="truncate pr-2 font-medium text-ink">{opp.title}</span>
+                          <span className="min-w-0 truncate pr-2 font-medium text-ink">{opp.title}</span>
                           <span className="shrink-0 rounded-full bg-[#C8FF45] px-2 py-0.5 font-mono-tech text-[9px] font-bold uppercase text-[#080B18]">
                             {opportunityStatuses[opp.id]}
                           </span>
@@ -356,10 +356,10 @@ export const DashboardPage: React.FC = () => {
                       key={step.title}
                       to={step.to}
                       onClick={() => playCue('navigate')}
-                      className="group flex items-center justify-between gap-4 rounded-2xl border border-theme surface-input p-4 transition hover:border-[#84CC16]"
+                      className="group flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-theme surface-input p-4 transition hover:border-[#84CC16]"
                     >
-                      <div>
-                        <p className="font-display text-base font-bold text-ink group-hover:text-lime-accent">
+                      <div className="min-w-0">
+                        <p className="break-words font-display text-base font-bold text-ink group-hover:text-lime-accent">
                           {step.title}
                         </p>
                         <p className="mt-0.5 text-xs text-ink-secondary">{step.desc}</p>

@@ -117,14 +117,15 @@ export const AuthPage: React.FC = () => {
       <div className="mx-auto max-w-xl px-4 sm:px-6">
         <span className="inline-flex items-center gap-2 rounded-full border border-[#84CC16]/45 bg-[#C8FF45]/20 px-3 py-1 font-mono-tech text-[11px] uppercase tracking-wider text-lime-accent">
           <Sparkles className="h-3.5 w-3.5" />
-          InteractUp 3.0 // Supabase Authentication
+          InteractUp // Supabase Authentication
         </span>
 
         {!isConfigured && (
           <div className="mt-4 rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-100">
             <strong>Local Demo Mode Active:</strong> Configure{' '}
-            <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in{' '}
-            <code>.env</code> (see <code>.env.example</code>) to enable live Supabase cloud
+            <code className="break-all">VITE_SUPABASE_URL</code> and{' '}
+            <code className="break-all">VITE_SUPABASE_ANON_KEY</code> in <code>.env</code> (see{' '}
+            <code>.env.example</code>) to enable live Supabase cloud
             accounts, email verification, and cross-device sync.
           </div>
         )}
@@ -219,7 +220,7 @@ export const AuthPage: React.FC = () => {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Your name"
-                      className="mt-1 w-full rounded-xl border border-theme surface-input px-3.5 py-2.5 text-sm focus:border-[#8657FF] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-theme surface-input px-3.5 py-2.5 text-base focus:border-[#8657FF] focus:outline-none sm:text-sm"
                     />
                   </div>
                   <div>
@@ -231,7 +232,7 @@ export const AuthPage: React.FC = () => {
                       onChange={(e) =>
                         setSelectedRole(e.target.value as Exclude<AccountRole, 'admin'>)
                       }
-                      className="mt-1 w-full rounded-xl border border-theme surface-input px-3.5 py-2.5 text-sm focus:border-[#8657FF] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-theme surface-input px-3.5 py-2.5 text-base focus:border-[#8657FF] focus:outline-none sm:text-sm"
                     >
                       <option value="student">Student / Young Professional</option>
                       <option value="college">College / Institution</option>
@@ -254,7 +255,7 @@ export const AuthPage: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-theme surface-input py-2.5 pl-10 pr-3.5 text-sm focus:border-[#8657FF] focus:outline-none"
+                      className="w-full rounded-xl border border-theme surface-input py-2.5 pl-10 pr-3.5 text-base focus:border-[#8657FF] focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -272,22 +273,22 @@ export const AuthPage: React.FC = () => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Minimum 6 characters"
-                      className="w-full rounded-xl border border-theme surface-input py-2.5 pl-10 pr-3.5 text-sm focus:border-[#8657FF] focus:outline-none"
+                      className="w-full rounded-xl border border-theme surface-input py-2.5 pl-10 pr-3.5 text-base focus:border-[#8657FF] focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
               )}
 
               {errorMsg && (
-                <p className="inline-flex items-center gap-1.5 text-xs text-rose-500">
-                  <AlertCircle className="h-3.5 w-3.5 shrink-0" /> {errorMsg}
+                <p className="flex min-w-0 items-start gap-1.5 break-words text-xs text-rose-500">
+                  <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">{errorMsg}</span>
                 </p>
               )}
 
               {infoMsg && (
                 <div className="rounded-2xl border border-[#84CC16]/45 bg-[#C8FF45]/15 p-3 text-xs text-ink">
-                  <p className="inline-flex items-center gap-1.5 font-semibold text-lime-accent">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> {infoMsg}
+                  <p className="flex min-w-0 items-start gap-1.5 break-words font-semibold text-lime-accent">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">{infoMsg}</span>
                   </p>
                   {mode === 'register' && email && (
                     <button

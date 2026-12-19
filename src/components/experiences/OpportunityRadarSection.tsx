@@ -219,7 +219,7 @@ export const OpportunityRadarSection: React.FC = () => {
             </div>
 
             <div
-              className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap"
+              className="mt-4 flex flex-wrap gap-2"
               role="tablist"
               aria-label="Opportunity categories"
             >
@@ -277,16 +277,13 @@ export const OpportunityRadarSection: React.FC = () => {
                 </div>
               ) : (
                 <>
-                  <p className="mb-2 font-mono-tech text-[10px] uppercase tracking-wider text-ink-muted sm:hidden">
-                    SWIPE CARDS HORIZONTALLY →
-                  </p>
-                  <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
+                  <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {filteredOpportunities.map((item) => {
                       const saved = isOpportunitySaved(item.id);
                       return (
                         <article
                           key={item.id}
-                          className={`surface-card flex w-[84vw] max-w-[320px] shrink-0 snap-start flex-col justify-between rounded-2xl border p-5 transition sm:w-auto sm:max-w-none ${
+                          className={`surface-card flex w-full flex-col justify-between rounded-2xl border p-5 transition ${
                             item.authenticity === 'verified'
                               ? 'hover:border-[#84CC16]'
                               : 'border-violet-400/35'
@@ -390,7 +387,7 @@ export const OpportunityRadarSection: React.FC = () => {
               initial={{ opacity: 0, y: 18, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 18, scale: 0.97 }}
-              className="glass-panel-lime relative z-10 max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-8"
+              className="glass-panel-lime relative z-10 max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 sm:pb-8"
             >
               <button
                 onClick={() => {

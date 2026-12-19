@@ -20,13 +20,13 @@
   - `src/pages/CommunitiesPage.tsx`: Updated stale `/#radar` link to `/worlds/opportunity-galaxy`.
   - `src/pages/DimensionPage.tsx`: Updated stale `/#dimensions` link to `/`.
 
-### 3D Universe (`src/components/universe/YouthverseScene3D.tsx`, `src/components/experiences/HeroUniverseSection.tsx`)
+### 3D Universe (`src/components/universe/YouthverseScene3D.tsx`, `src/components/experiences/YouthverseStage.tsx`)
 - Verified genuine Three.js central globe + 4 orbiting planets (`Skillverse`, `Opportunity Galaxy`, `Challenge Zone`, `Impact World`), smooth camera focus transitions, `Return to Universe` button, keyboard shortcuts (`1–4`, `Esc`), and WebGL fallback UI (`Select any of the four InteractUp worlds below to explore directly`).
 - **Fixed mobile tooltip overflow bug:** Updated `hoveredInfo` horizontal clamping in `YouthverseScene3D.tsx` from a fixed `620px` ceiling to dynamic `containerRef.current?.clientWidth` bounds (`max-w-[220px] sm:max-w-[260px]`), preventing tooltip clipping at `360px`–`430px` widths.
 
 ### Mobile Responsiveness Guards (`360px`, `375px`, `390px`, `430px`)
 - `src/index.css` sets `overflow-x: clip` on both `html` and `body` to prevent horizontal overflow across desktop and mobile viewports.
-- `HeroUniverseSection.tsx` scales the 3D stage height responsively (`h-[360px]` mobile, `sm:h-[480px]`, `lg:h-[540px]`), renders the focused planet panel cleanly below the 3D canvas on `<sm` viewports (`sm:hidden`) so labels do not cover the globe, and uses scrollable planet selector pills.
+- `YouthverseStage.tsx` renders the 3D Youthverse in the homepage hero (`h-[360px]` mobile, `sm:h-[430px]`, `lg:h-[500px]`) and full-width on `/platform` (`lg:h-[560px]`). The focused world panel drops below the canvas on `<sm` viewports so labels never cover the globe, and the four world pills wrap so none is clipped.
 - `YouthverseScene3D.tsx` scales `centralRadius` and `orbitScale` dynamically for narrow screens (`isMobile`).
 
 ### Authentication, Logout, Protected Routes & Role Security

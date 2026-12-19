@@ -264,7 +264,7 @@ export const WorldDetailPage: React.FC = () => {
 
   const copyImpactProfile = async () => {
     const text = [
-      `INTERACTUP 3.0 — IMPACT WORLD PROFILE (LOCAL DEMO)`,
+      `INTERACTUP — IMPACT WORLD PROFILE (LOCAL DEMO)`,
       `Explorer: ${state.profile.name} (${state.profile.stream})`,
       `Skills: ${state.profile.skills.join(', ')}`,
       `Projects: ${state.projects.length} | Challenges Completed: ${missionProgressCount}`,
@@ -298,7 +298,7 @@ export const WorldDetailPage: React.FC = () => {
             Return to Universe
           </button>
 
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+          <div className="flex flex-wrap gap-2">
             {YOUTHVERSE_WORLDS.map((w) => {
               const active = w.slug === world.slug;
               return (
@@ -575,7 +575,7 @@ export const WorldDetailPage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {WORLD_2_CATEGORIES.map((cat) => (
                   <button
                     key={cat}
@@ -953,7 +953,7 @@ export const WorldDetailPage: React.FC = () => {
               initial={{ opacity: 0, y: 14, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 14, scale: 0.97 }}
-              className="glass-panel-lime relative z-10 w-full max-w-lg rounded-3xl p-6 sm:p-8"
+              className="glass-panel-lime relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 sm:pb-8"
             >
               <button
                 onClick={() => setDetailOpp(null)}
